@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome Page</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-bottom: 40px;
+      font-size: 2.5rem;
+      text-align: center;
+    }
+
+    .gift-box {
+      width: 150px;
+      height: 150px;
+      background: #ff4d4d;
+      position: relative;
+      cursor: pointer;
+      border-radius: 10px;
+      animation: shake 1s infinite;
+    }
+
+    .gift-box::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 20px;
+      background: #fff;
+      top: 65px;
+      left: 0;
+    }
+
+    .gift-box::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 100%;
+      background: #fff;
+      left: 65px;
+      top: 0;
+    }
+
+    @keyframes shake {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(3deg); }
+      50% { transform: rotate(0deg); }
+      75% { transform: rotate(-3deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .canvas-container {
+      display: none;
+      margin-top: 30px;
+    }
+
+    canvas {
+      background: white;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎁 欢迎来到我的项目页面 🎁</h1>
+
+  <div class="gift-box" id="gift"></div>
+
+  <div class="canvas-container" id="canvasContainer">
+    <canvas id="drawing" width="400" height="300"></canvas>
+  </div>
+
+  <script>
+    const gift = document.getElementById('gift');
+    const canvasContainer = document.getElementById('canvasContainer');
+    const canvas = document.getElementById('drawing');
+    const ctx = canvas.getContext('2d');
+
+    gift.addEventListener('click', () => {
+      gift.style.display = 'none';
+      canvasContainer.style.display = 'block';
+      drawArt();
+    });
+
+    function drawArt() {
+      // 背景
+      ctx.fillStyle = '#87CEEB';
+      ctx.fillRect(0, 0, 400, 300);
+
+      // 太阳
+      ctx.beginPath();
+      ctx.arc(320, 60, 30, 0, Math.PI * 2);
+      ctx.fillStyle = 'yellow';
+      ctx.fill();
+
+      // 草地
+      ctx.fillStyle = '#228B22';
+      ctx.fillRect(0, 200, 400, 100);
+
+      // 房子
+      ctx.fillStyle = '#8B4513';
+      ctx.fillRect(150, 140, 100, 80);
+
+      // 屋顶
+      ctx.beginPath();
+      ctx.moveTo(150, 140);
+      ctx.lineTo(200, 100);
+      ctx.lineTo(250, 140);
+      ctx.closePath();
+      ctx.fillStyle = '#A52A2A';
+      ctx.fill();
+
+      // 门
+      ctx.fillStyle = '#654321';
+      ctx.fillRect(185, 170, 30, 50);
+    }
+  </script>
+
+</body>
+</html>
